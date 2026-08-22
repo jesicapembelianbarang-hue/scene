@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Job {
+  id              String   @id @default(cuid())
+  originalName    String
+  inputKey        String
+  outputKey       String?
+  inputDuration   Float
+  outputDuration  Float?
+  resolution      String
+  fps             Float
+  codec           String?
+  fileSize        Int
+  method          Method   @default(BLUR)
+  trackText       Boolean  @default(false)
+  selectionX      Float
+  selectionY      Float
+  selectionWidth   Float
+  selectionHeight  Float
+  startTime       Float    @default(0)
+  endTime         Float?
+  blurIntensity   Int?
+  pixelateBlockSize Int?
+  status          Status   @default(QUEUED)
+  progress        Int      @default(0)
+  currentStage    String?
+  errorMessage    String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  completedAt     DateTime?
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([originalName])
+}
+
+enum Method {
+  BLUR
+  PIXELATE
+  INPAINTING
+}
+
+enum Status {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
